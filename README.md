@@ -1,8 +1,8 @@
-# ShipStack
+# Qubrixel
 
 ## 🚀 Overview
 
-ShipStack is a backend system that replicates how platforms like Vercel deploy frontend applications — handling untrusted code, building it in isolated environments, storing artifacts, and serving them via unique deployment URLs. It ships with a **cinematic, sci-fi-themed dashboard** built on Framer Motion and Tailwind CSS that surfaces every stage of the deployment pipeline in real time.
+Qubrixel is a backend system that replicates how platforms like Vercel deploy frontend applications — handling untrusted code, building it in isolated environments, storing artifacts, and serving them via unique deployment URLs. It ships with a **cinematic, sci-fi-themed dashboard** built on Framer Motion and Tailwind CSS that surfaces every stage of the deployment pipeline in real time.
 
 This project focuses on the core infrastructure behind modern deployment platforms:
 - Containerized build execution
@@ -14,7 +14,7 @@ This project focuses on the core infrastructure behind modern deployment platfor
 
 ## 🔗 Links
 
-- GitHub: https://github.com/sanemi07/shipstack  
+- GitHub: https://github.com/AnkitPandey07-a/Qubrixel
 - Status: In Progress (Core system + cinematic UI implemented)
 
 ---
@@ -29,13 +29,13 @@ Modern frontend deployment platforms hide a substantial amount of backend comple
 - Expose those artifacts through a low-latency serving layer
 - Do all of the above asynchronously and safely
 
-ShipStack models that system end to end. The architecture mirrors real deployment infrastructure: an upload API, a background build worker, Redis-backed job orchestration, S3-backed artifact storage, and a request service that resolves deployment IDs to static assets — all surfaced through a premium, animated frontend.
+Qubrixel models that system end to end. The architecture mirrors real deployment infrastructure: an upload API, a background build worker, Redis-backed job orchestration, S3-backed artifact storage, and a request service that resolves deployment IDs to static assets — all surfaced through a premium, animated frontend.
 
 ---
 
 ## Architecture Overview
 
-ShipStack is organized as a multi-service backend with a Next.js frontend.
+Qubrixel is organized as a multi-service backend with a Next.js frontend.
 
 - `uploadService` — accepts deployment requests, clones repositories, uploads source files to S3, queues build jobs, and exposes status polling.
 - `deployService` — the build engine. Consumes jobs from Redis, downloads source snapshots, builds inside Docker, and uploads compiled output.
@@ -267,7 +267,7 @@ It then streams the requested S3 object to the client, falling back to `index.ht
 ## Folder Structure
 
 ```text
-ShipStack/
+Qubrixel/
 ├── frontend/
 │   ├── app/
 │   │   ├── globals.css
@@ -341,7 +341,7 @@ The build container is intentionally locked down:
 
 ### Path Handling Across Windows and WSL
 
-ShipStack runs on Windows-hosted environments while using Linux containers. The deploy worker handles this by:
+Qubrixel runs on Windows-hosted environments while using Linux containers. The deploy worker handles this by:
 
 - Normalizing host paths before mounting into Docker
 - Converting `C:\...` paths into `/mnt/c/...` when `DOCKER_DESKTOP_WSL=1`
@@ -426,7 +426,7 @@ Default ports:
 
 1. Open `http://localhost:3000`
 2. Paste a public GitHub repository URL into the deploy form
-3. Click **Deploy to ShipStack** — you'll be redirected to `/dashboard?id=<id>`
+3. Click **Deploy to Qubrixel** — you'll be redirected to `/dashboard?id=<id>`
 4. Watch the animated scenes cycle through Pending → Building → Success
 5. Click the preview URL card to open the deployed application
 
@@ -481,7 +481,7 @@ Fast builds (e.g., a trivial repo) would transition through states faster than a
 
 ## Why This Project Stands Out
 
-ShipStack is not just another CRUD backend or a thin wrapper around a cloud service. It tackles a genuinely systems-oriented problem: safely executing untrusted build workloads, moving artifacts through an asynchronous pipeline, and serving immutable deployments through a storage-backed request layer — all surfaced through a premium, animated dashboard that makes the infrastructure visible and legible.
+Qubrixel is not just another CRUD backend or a thin wrapper around a cloud service. It tackles a genuinely systems-oriented problem: safely executing untrusted build workloads, moving artifacts through an asynchronous pipeline, and serving immutable deployments through a storage-backed request layer — all surfaced through a premium, animated dashboard that makes the infrastructure visible and legible.
 
 From a recruiter or interview perspective, the project demonstrates:
 
@@ -493,4 +493,4 @@ From a recruiter or interview perspective, the project demonstrates:
 - Design tradeoffs around reliability, failure states, and scalability
 - Frontend engineering depth: state machines, animation choreography, minimum dwell timing, and real-time polling UX
 
-In short, ShipStack reads like infrastructure because it is infrastructure — with a UI that treats deployment monitoring as a first-class product experience.
+In short, Qubrixel reads like infrastructure because it is infrastructure — with a UI that treats deployment monitoring as a first-class product experience.
